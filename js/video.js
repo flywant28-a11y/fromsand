@@ -1,15 +1,17 @@
 // "How it's made": a 24-second looping film drawn on canvas, with real player
 // controls (play/pause, scrub, keyboard). Six chapters, four seconds each.
 
+import { t as tr } from './i18n.js?v=3';
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DUR = 24, SEG = 4;
 const CHAPTERS = [
-  ['Песок', 'Всё начинается с обычного кварцевого песка.'],
-  ['Слиток', 'Из расплава вытягивают кристалл чистого кремния.'],
-  ['Пластина', 'Слиток режут на тонкие зеркальные пластины.'],
-  ['Литография', 'Светом через маску на пластину переносят схему.'],
-  ['Нарезка', 'Пластину разрезают на сотни отдельных кристаллов.'],
-  ['Корпус', 'Кристалл ставят в корпус. Чип готов.'],
+  [tr('Песок'), tr('Всё начинается с обычного кварцевого песка.')],
+  [tr('Слиток'), tr('Из расплава вытягивают кристалл чистого кремния.')],
+  [tr('Пластина'), tr('Слиток режут на тонкие зеркальные пластины.')],
+  [tr('Литография'), tr('Светом через маску на пластину переносят схему.')],
+  [tr('Нарезка'), tr('Пластину разрезают на сотни отдельных кристаллов.')],
+  [tr('Корпус'), tr('Кристалл ставят в корпус. Чип готов.')],
 ];
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -345,7 +347,7 @@ export function initVideo() {
   function setPlaying(p) {
     playing = p;
     root.classList.toggle('paused', !p);
-    btn.setAttribute('aria-label', p ? 'Пауза' : 'Смотреть');
+    btn.setAttribute('aria-label', p ? tr('Пауза') : tr('Смотреть'));
     kick();
   }
   btn.addEventListener('click', () => setPlaying(!playing));

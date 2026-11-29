@@ -1,6 +1,8 @@
 // Hero: copper-stripe banner (pin 1), rotating headline word (xAI blur swap),
 // chip stage with spectral reflections (pin 2). One clock drives all three.
 
+import { t as tr } from './i18n.js?v=3';
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------------- copper stripes ---------------- */
@@ -163,14 +165,14 @@ function pinsCol(n, x, y0, w, h, gap) { let s = ''; for (let i = 0; i < n; i++) 
 // each chip: size, silhouette (outer shape only) and detail drawn on top
 const CHIPS = [
   {
-    name: 'Seed 01', desc: 'Первый чип из гаража, 10 мкм', w: 150, h: 210,
+    name: 'Seed 01', desc: tr('Первый чип из гаража, 10 мкм'), w: 150, h: 210,
     sil: r(-45, -100, 90, 200, 6) + pinsCol(8, -62, -88, 18, 10, 23) + pinsCol(8, 44, -88, 18, 10, 23),
     det: `<path d="M-12 -100a12 12 0 0 0 24 0" fill="none" stroke="#3a3a3a" stroke-width="2"/>
           <circle cx="-28" cy="-80" r="4" fill="#262626"/>
           <g fill="#2e2e2e">${r(-26, -10, 52, 5, 1)}${r(-26, 2, 34, 5, 1)}</g>`,
   },
   {
-    name: 'Ember C1', desc: 'Процессор, 4 ядра, 45 нм', w: 220, h: 220,
+    name: 'Ember C1', desc: tr('Процессор, 4 ядра, 45 нм'), w: 220, h: 220,
     sil: r(-100, -100, 200, 200, 12),
     det: `<rect x="-74" y="-74" width="148" height="148" rx="14" fill="#141414" stroke="#2f2f2f" stroke-width="2"/>
           <path d="M-90 -90 l14 0 l-14 14z" fill="#3a3a3a"/>
@@ -178,21 +180,21 @@ const CHIPS = [
           <g fill="#2a2a2a">${r(-40, -6, 80, 6, 1)}${r(-40, 8, 50, 6, 1)}</g>`,
   },
   {
-    name: 'Pocket S2', desc: 'Чип для телефона, 5 нм', w: 150, h: 150,
+    name: 'Pocket S2', desc: tr('Чип для телефона, 5 нм'), w: 150, h: 150,
     sil: r(-66, -66, 132, 132, 20),
     det: `<rect x="-38" y="-38" width="76" height="76" rx="10" fill="none" stroke="#2c2c2c" stroke-width="2"/>
           <circle cx="0" cy="0" r="14" fill="none" stroke="#333" stroke-width="2"/>
           <circle cx="-50" cy="-50" r="4" fill="#333"/>`,
   },
   {
-    name: 'Lattice G4', desc: 'Видеокарта, 3 нм', w: 320, h: 210,
+    name: 'Lattice G4', desc: tr('Видеокарта, 3 нм'), w: 320, h: 210,
     sil: r(-150, -100, 300, 200, 10),
     det: `<rect x="-62" y="-54" width="124" height="108" rx="6" fill="#151515" stroke="#333" stroke-width="2"/>
           <g fill="#1b1b1b" stroke="#2e2e2e" stroke-width="1.5">${r(-130, -78, 46, 40, 4)}${r(-130, -20, 46, 40, 4)}${r(-130, 38, 46, 40, 4)}${r(84, -78, 46, 40, 4)}${r(84, -20, 46, 40, 4)}${r(84, 38, 46, 40, 4)}</g>
           <g fill="#262626">${r(-40, -6, 80, 5, 1)}${r(-40, 6, 48, 5, 1)}</g>`,
   },
   {
-    name: 'Forge X1', desc: 'ИИ-ускоритель, 3 нм', w: 300, h: 300,
+    name: 'Forge X1', desc: tr('ИИ-ускоритель, 3 нм'), w: 300, h: 300,
     sil: r(-140, -140, 280, 280, 14),
     det: `<rect x="-128" y="-128" width="256" height="256" rx="10" fill="none" stroke="#2a2a2a" stroke-width="2"/>
           <g fill="#151515" stroke="#363636" stroke-width="2">${r(-62, -80, 58, 160, 6)}${r(4, -80, 58, 160, 6)}</g>

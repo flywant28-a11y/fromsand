@@ -1,6 +1,8 @@
 // Download (soul pin): light pours out of the word and fans down the screen
 // as you scroll. Plus the platform switch, file check and odometer numbers.
 
+import { t as tr } from './i18n.js?v=3';
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const rnd = (n) => { const x = Math.sin(n * 41.17 + 7.31) * 43758.5453; return x - Math.floor(x); };
@@ -100,8 +102,8 @@ function streams() {
 // builds live in GitHub Releases; "latest/download" always points at the newest one
 const RELEASES = 'https://github.com/flywant28-a11y/fromsand/releases/latest/download/';
 const BUILDS = {
-  win: { file: 'fromsand-windows.zip', info: 'версия 1.1, 45 МБ, Windows 10 или 11, 64 бит', label: 'Download for Windows' },
-  mac: { file: 'fromsand-mac.zip', info: 'версия 1.1, 64 МБ, macOS 11 и новее, Apple Silicon и Intel', label: 'Download for macOS' },
+  win: { file: 'fromsand-windows.zip', info: tr('версия 1.2, 45 МБ, Windows 10 или 11, 64 бит'), label: 'Download for Windows' },
+  mac: { file: 'fromsand-mac.zip', info: tr('версия 1.2, 64 МБ, macOS 11 и новее, Apple Silicon и Intel'), label: 'Download for macOS' },
 };
 
 function platform() {
@@ -125,7 +127,7 @@ function platform() {
 
   // GitHub serves the file from another origin, so no HEAD probe: just say it started
   btn.addEventListener('click', () => {
-    status.textContent = 'Скачивание началось. Если не пошло, открой страницу релизов на GitHub.';
+    status.textContent = tr('Скачивание началось. Если не пошло, открой страницу релизов на GitHub.');
   });
 }
 
@@ -159,9 +161,9 @@ function odometers() {
 
 function copyButtons() {
   document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Скопировано'; }
-    catch { b.textContent = 'Выдели и скопируй'; }
-    setTimeout(() => { b.textContent = 'Скопировать'; }, 1800);
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = tr('Скопировано'); }
+    catch { b.textContent = tr('Выдели и скопируй'); }
+    setTimeout(() => { b.textContent = tr('Скопировать'); }, 1800);
   }));
 }
 
