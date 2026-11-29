@@ -100,8 +100,8 @@ function streams() {
 // builds live in GitHub Releases; "latest/download" always points at the newest one
 const RELEASES = 'https://github.com/flywant28-a11y/fromsand/releases/latest/download/';
 const BUILDS = {
-  win: { file: 'fromsand-windows.zip', info: 'версия 1.0, 45 МБ, Windows 10 или 11, 64 бит', label: 'Download for Windows' },
-  mac: { file: 'fromsand-mac.zip', info: 'версия 1.0, 64 МБ, macOS 11 и новее, Apple Silicon и Intel', label: 'Download for macOS' },
+  win: { file: 'fromsand-windows.zip', info: 'версия 1.0.1, 45 МБ, Windows 10 или 11, 64 бит', label: 'Download for Windows' },
+  mac: { file: 'fromsand-mac.zip', info: 'версия 1.0.1, 64 МБ, macOS 11 и новее, Apple Silicon и Intel', label: 'Download for macOS' },
 };
 
 function platform() {
