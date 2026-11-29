@@ -1,7 +1,7 @@
 // Hero: copper-stripe banner (pin 1), rotating headline word (xAI blur swap),
 // chip stage with spectral reflections (pin 2). One clock drives all three.
 
-import { t as tr } from './i18n.js?v=3';
+import { t as tr } from './i18n.js?v=4';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

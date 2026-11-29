@@ -1,7 +1,7 @@
 // Download (soul pin): light pours out of the word and fans down the screen
 // as you scroll. Plus the platform switch, file check and odometer numbers.
 
-import { t as tr } from './i18n.js?v=3';
+import { t as tr } from './i18n.js?v=4';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -102,8 +102,8 @@ function streams() {
 // builds live in GitHub Releases; "latest/download" always points at the newest one
 const RELEASES = 'https://github.com/flywant28-a11y/fromsand/releases/latest/download/';
 const BUILDS = {
-  win: { file: 'fromsand-windows.zip', info: tr('версия 1.2, 45 МБ, Windows 10 или 11, 64 бит'), label: 'Download for Windows' },
-  mac: { file: 'fromsand-mac.zip', info: tr('версия 1.2, 64 МБ, macOS 11 и новее, Apple Silicon и Intel'), label: 'Download for macOS' },
+  win: { file: 'fromsand-windows.zip', info: tr('версия 1.2.1, 45 МБ, Windows 10 или 11, 64 бит'), label: 'Download for Windows' },
+  mac: { file: 'fromsand-mac.zip', info: tr('версия 1.2.1, 64 МБ, macOS 11 и новее, Apple Silicon и Intel'), label: 'Download for macOS' },
 };
 
 function platform() {

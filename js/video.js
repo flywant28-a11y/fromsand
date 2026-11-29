@@ -1,7 +1,7 @@
 // "How it's made": a 24-second looping film drawn on canvas, with real player
 // controls (play/pause, scrub, keyboard). Six chapters, four seconds each.
 
-import { t as tr } from './i18n.js?v=3';
+import { t as tr } from './i18n.js?v=4';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DUR = 24, SEG = 4;

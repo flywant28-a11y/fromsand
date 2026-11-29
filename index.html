@@ -198,7 +198,7 @@
             <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="12" width="8" height="6" rx="1" fill="currentColor"/></svg>
             <div class="file-meta">
               <span class="file-name">fromsand-windows.zip</span>
-              <span class="file-info">версия 1.2, 45 МБ, Windows 10 или 11, 64 бит</span>
+              <span class="file-info">версия 1.2.1, 45 МБ, Windows 10 или 11, 64 бит</span>
             </div>
             <a class="pill pill-light dl-btn" href="https://github.com/flywant28-a11y/fromsand/releases/latest/download/fromsand-windows.zip">Download for Windows</a>
           </div>
@@ -218,10 +218,11 @@
               </div>
               Нажми «Подробнее», затем «Выполнить в любом случае».</li>
             <li><b>Играй.</b> Обучение встретит тебя прямо в игре. Ярлык можно закрепить на панели задач.</li>
+            <li><b>Дальше игра обновляется сама.</b> Когда выйдет новая версия, она предложит обновиться и заменит себя, сохранения останутся.</li>
           </ol>
           <ol class="steps" data-os="mac" hidden>
             <li><b>Скачай fromsand-mac.zip</b> кнопкой слева. Файл весит 64 МБ, Safari распакует его сам.</li>
-            <li><b>Перетащи fromsand</b> в папку «Программы».</li>
+            <li><b>Перетащи fromsand</b> в папку «Программы». Если там уже есть старая версия, нажми «Заменить», а не «Оставить обе».</li>
             <li><b>Открой fromsand.</b> macOS покажет окно «Файл не был открыт»: игра пока не заверена Apple, это нормально. Нажми «Готово», не «В Корзину».
               <div class="mock mock-mac" aria-hidden="true">
                 <span class="mock-title">Файл «fromsand» не был открыт</span>
@@ -237,6 +238,7 @@
               <span class="cmd"><code>xattr -dr com.apple.quarantine /Applications/fromsand.app</code><button class="copy" type="button" data-copy="xattr -dr com.apple.quarantine /Applications/fromsand.app">Скопировать</button></span></li>
           </ol>
           <div class="faq">
+            <details><summary>Обновления и копии «fromsand 2», «fromsand 3»</summary><p>С версии 1.2.1 игра обновляется сама и заменяет старую версию. Если копии уже накопились, запусти самую новую: она найдёт старые и предложит убрать их в Корзину. Сохранения при этом не пропадут.</p></details>
             <details><summary>Пишет, что приложение повреждено</summary><p>Это та же защита macOS. Выполни команду из последнего шага: она снимает пометку «скачано из интернета».</p></details>
             <details><summary>Игра не запускается или чёрный экран</summary><p>Нужна видеокарта с Metal (любой Mac с 2016 года) или Vulkan на Windows. Обнови драйвер видеокарты и запусти снова.</p></details>
             <details><summary>Где мои сохранения</summary><p>Игра сохраняется сама каждые 20 секунд и при выходе. macOS: ~/Library/Application Support/Godot/app_userdata/fromsand. Windows: %APPDATA%\Godot\app_userdata\fromsand.</p></details>
@@ -252,6 +254,6 @@
     <span>Игра в разработке. Все компании и люди в игре вымышлены.</span>
   </footer>
 
-  <script type="module" src="js/main.js?v=8"></script>
+  <script type="module" src="js/main.js?v=9"></script>
 </body>
 </html>
