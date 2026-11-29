@@ -157,7 +157,16 @@ function odometers() {
   els.forEach((el) => io.observe(el));
 }
 
+function copyButtons() {
+  document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Скопировано'; }
+    catch { b.textContent = 'Выдели и скопируй'; }
+    setTimeout(() => { b.textContent = 'Скопировать'; }, 1800);
+  }));
+}
+
 export function initDownload() {
+  copyButtons();
   streams();
   platform();
   odometers();

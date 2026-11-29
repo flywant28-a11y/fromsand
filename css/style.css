@@ -670,3 +670,22 @@ button { font: inherit; color: inherit; }
 }
 
 .steps code { font-family: ui-monospace, monospace; font-size: .85em; background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+
+/* install guide: mock dialogs, command, faq */
+.steps li > .mock { margin: 10px 0 8px; }
+.mock { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 14px; max-width: 340px; font-size: var(--t-xs); }
+.mock-mac { background: #2a2730; border: 1px solid #3a3640; }
+.mock-win { background: #0a3d7a; border: 1px solid #1a5aa8; }
+.mock-title { color: #fff; font-weight: 500; }
+.mock-row { color: #d6d6da; }
+.mock-link { color: #bfe0ff; text-decoration: underline; }
+.mock-btn { align-self: stretch; text-align: center; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.1); color: #e8e8ec; }
+.mock-win .mock-btn { border-radius: 4px; align-self: flex-end; }
+.mock-hit { outline: 2px solid #ffb26e; outline-offset: 2px; background: rgba(255,178,110,.18); color: #fff; }
+.cmd { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.copy { font: inherit; font-size: var(--t-xs); color: #0a0a0a; background: #fff; border: 0; border-radius: 99px; padding: 5px 12px; cursor: pointer; }
+.copy:focus-visible { outline: 2px solid #ffb26e; outline-offset: 2px; }
+.faq { margin-top: 22px; display: flex; flex-direction: column; gap: 8px; }
+.faq details { border: 1px solid #262626; border-radius: 12px; padding: 10px 14px; }
+.faq summary { cursor: pointer; color: #fff; font-size: var(--t-sm); }
+.faq p { margin: 8px 0 2px; color: var(--muted); font-size: var(--t-xs); }
