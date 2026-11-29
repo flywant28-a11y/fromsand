@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fromsand — make your own chips</title>
+  <meta name="description" content="Экономическая стратегия: с нуля проектируй процессоры и видеочипы, собирай видеокарты, ноутбуки и телефоны и строй компанию.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="fromsand — make your own chips">
+  <meta property="og:description" content="Бесплатная экономическая стратегия: от гаража в 1971 году до своих процессоров, видеокарт и телефонов.">
+  <meta property="og:image" content="https://flywant28-a11y.github.io/fromsand/assets/shots/card.jpg">
+  <meta property="og:url" content="https://flywant28-a11y.github.io/fromsand/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300..500&family=Onest:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='7' width='18' height='18' rx='3' fill='%23ff6a1a'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1' fill='%230a0a0a'/%3E%3C/svg%3E">
+</head>
+<body>
+  <!-- shared SVG defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="spectral" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff8a2b"/>
+        <stop offset=".28" stop-color="#ff4fa3"/>
+        <stop offset=".52" stop-color="#2f5bff"/>
+        <stop offset=".78" stop-color="#3b6dff"/>
+        <stop offset="1" stop-color="#8b4dff"/>
+      </linearGradient>
+      <filter id="grainy" x="-30%" y="-30%" width="160%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="fromsand, на главную">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11" y="11" width="10" height="10" rx="1.5" fill="currentColor"/><path d="M9 1v4M16 1v4M23 1v4M9 27v4M16 27v4M23 27v4M1 9h4M1 16h4M1 23h4M27 9h4M27 16h4M27 23h4" stroke="currentColor" stroke-width="2"/></svg>
+      <span>fromsand</span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="#game">Game</a>
+      <a href="#made">How it's made</a>
+      <a href="#install">Install</a>
+    </nav>
+    <a class="pill pill-light nav-cta" href="#download">Download</a>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="banner">
+        <canvas class="copper" aria-hidden="true"></canvas>
+        <div class="banner-inner">
+          <a class="badge" href="#download"><span class="badge-tag">1.0</span>Релиз: бесплатно для macOS и Windows</a>
+          <h1 id="hero-title" class="headline">
+            <span class="hl-line"><span class="swap" aria-hidden="true"><span class="swap-word">Make</span></span> your own</span>
+            <span class="hl-line"><span class="chips-word">chips<span class="chips-line" aria-hidden="true"></span></span>.</span>
+            <span class="sr-only">Make, design, test, package, ship and sell your own chips.</span>
+          </h1>
+          <p class="lede">Экономическая стратегия, где ты начинаешь с гаража и паяльника, а дальше сам проектируешь процессоры и видеочипы, рисуешь им корпуса, собираешь из них видеокарты, ноутбуки и телефоны и обгоняешь гигантов.</p>
+          <div class="cta-row">
+            <a class="pill pill-dark" href="#download">Download the game</a>
+            <a class="pill pill-glass" href="#made">See how a chip is made</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-row">
+        <!-- chip with spectral reflection (pin insert: light fog) -->
+        <figure class="chip-stage" aria-label="Чипы из игры">
+          <div class="chip-fog" aria-hidden="true"></div>
+          <div class="chip-floor" aria-hidden="true"></div>
+          <div class="chip-holder" aria-hidden="true"></div>
+          <div class="grain" aria-hidden="true"></div>
+          <figcaption class="chip-caption">
+            <span class="chip-name">Seed 01</span>
+            <span class="chip-desc">Первый чип из гаража, 10 мкм</span>
+          </figcaption>
+          <div class="chip-dots" role="tablist" aria-label="Выбрать чип"></div>
+        </figure>
+
+        <!-- "video": how the chip was made -->
+        <figure class="player" id="made" aria-label="Как делают чип">
+          <canvas class="player-canvas" aria-hidden="true"></canvas>
+          <div class="player-top">
+            <span class="player-title">How it's made</span>
+            <span class="player-chapter">Песок</span>
+          </div>
+          <p class="player-sub">Всё начинается с обычного кварцевого песка.</p>
+          <div class="player-bar">
+            <button class="player-btn" type="button" aria-label="Пауза">
+              <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+              <svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11a.6.6 0 0 0 .9.5l9-5.5a.6.6 0 0 0 0-1l-9-5.5a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>
+            </button>
+            <div class="player-track" role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+              <div class="player-fill"></div>
+            </div>
+            <span class="player-time">0:00 / 0:24</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ TRAILS / GAME DESCRIPTION ============ -->
+    <section class="trails" id="game" aria-label="Что есть в игре">
+      <div class="trails-sticky">
+        <canvas class="trail-glow" aria-hidden="true"></canvas>
+        <canvas class="trail-crisp" aria-hidden="true"></canvas>
+        <div class="grain grain-dark" aria-hidden="true"></div>
+
+        <ol class="trail-index" aria-hidden="true">
+          <li>Чипы</li><li>Корпус</li><li>Устройства</li><li>Компания</li>
+        </ol>
+
+        <article class="chapter" data-dir="1">
+          <div class="chapter-text">
+            <h2 class="trail-text"><span class="ink ink-trail">Spec the chip.</span><span class="ink ink-white" aria-hidden="true">Spec the chip.</span></h2>
+            <p>Возьми комплектацию Base, Pro или Max и докрути сам: ядра, кэш, частота, техпроцесс от 10 мкм до 3 нм. Потом на тестовый стенд: тепловизор покажет, где чип греется и где он сбросит частоту.</p>
+          </div>
+          <figure class="shot" aria-label="Скриншот: тестовый стенд с тепловизором">
+            <div class="shot-bar"><i></i><i></i><i></i><span>Тестовый стенд</span></div>
+            <div class="shot-body shot-pic"><img src="assets/shots/stand.jpg" width="1600" height="900" loading="lazy" alt="Тепловизор показывает нагрев ядер, справа частота и сравнение с чипами конкурентов"></div>
+          </figure>
+        </article>
+
+        <article class="chapter" data-dir="-1">
+          <div class="chapter-text">
+            <h2 class="trail-text"><span class="ink ink-trail">Design the package.</span><span class="ink ink-white" aria-hidden="true">Design the package.</span></h2>
+            <p>Крышка с ушами, «осьминог» с вырезами под конденсаторы, голый кристалл или чиплеты под стеклом. Металл, цвет текстолита, гравировка с твоим именем. С одной пластины выходит целая линейка 9, 7 и 5.</p>
+          </div>
+          <figure class="shot" aria-label="Скриншот: дизайн корпуса чипа">
+            <div class="shot-bar"><i></i><i></i><i></i><span>Конструктор, вкладка «Корпус»</span></div>
+            <div class="shot-body shot-pic"><img src="assets/shots/forge.jpg" width="1600" height="900" loading="lazy" alt="Процессор с крышкой-осьминогом, справа выбор крышки и металла"></div>
+          </figure>
+        </article>
+
+        <article class="chapter" data-dir="1">
+          <div class="chapter-text">
+            <h2 class="trail-text"><span class="ink ink-trail">Build the devices.</span><span class="ink ink-white" aria-hidden="true">Build the devices.</span></h2>
+            <p>Видеокарты, ноутбуки, телефоны, планшеты и экраны для электрокаров. Ставь свой чип или купи чужой, собери кожух, вентиляторы и подсветку, покрась и выпусти партию. Можно начать сразу вендором видеокарт, без своих чипов.</p>
+          </div>
+          <figure class="shot" aria-label="Скриншот: конструктор видеокарты">
+            <div class="shot-bar"><i></i><i></i><i></i><span>Устройства — видеокарта Volt 1</span></div>
+            <div class="shot-body shot-pic"><img src="assets/shots/card.jpg" width="1600" height="900" loading="lazy" alt="Видеокарта с тремя вентиляторами и светящейся полосой, справа видеопамять, охлаждение и кожух"></div>
+          </figure>
+        </article>
+
+        <article class="chapter" data-dir="-1">
+          <div class="chapter-text">
+            <h2 class="trail-text"><span class="ink ink-trail">Build the company.</span><span class="ink ink-white" aria-hidden="true">Build the company.</span></h2>
+            <p>Нанимай людей и решай, кто чем занят. Бери контракты, держи цены против живых конкурентов, открывай новые направления и покупай свою фабрику. Офис растёт вместе с тобой, а вокруг живёт город.</p>
+          </div>
+          <figure class="shot" aria-label="Скриншот: офис компании">
+            <div class="shot-bar"><i></i><i></i><i></i><span>Офис — 2021 год</span></div>
+            <div class="shot-body shot-pic"><img src="assets/shots/office.jpg" width="1600" height="900" loading="lazy" alt="Офис компании в 3D посреди города, слева тёмный сайдбар"></div>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ NUMBERS (xAI odometer) ============ -->
+    <section class="numbers" aria-label="Игра в цифрах">
+      <div class="num"><div class="odo" data-value="1971"></div><p>Год, с которого начинается история</p></div>
+      <div class="num"><div class="odo" data-value="5"></div><p>Видов устройств: от видеокарты до экрана электрокара</p></div>
+      <div class="num"><div class="odo" data-value="3" data-suffix=" нм"></div><p>Самый тонкий техпроцесс, до которого можно дойти</p></div>
+    </section>
+
+    <!-- ============ DOWNLOAD (soul pin) ============ -->
+    <section class="download" id="download" aria-labelledby="dl-title">
+      <div class="dl-sticky">
+        <svg class="dl-ghost" viewBox="0 0 200 200" aria-hidden="true">
+          <rect x="40" y="40" width="120" height="120" rx="12" fill="currentColor"/>
+          <g fill="currentColor"><rect x="52" y="20" width="8" height="20" rx="2"/><rect x="72" y="20" width="8" height="20" rx="2"/><rect x="92" y="20" width="8" height="20" rx="2"/><rect x="112" y="20" width="8" height="20" rx="2"/><rect x="132" y="20" width="8" height="20" rx="2"/><rect x="52" y="160" width="8" height="20" rx="2"/><rect x="72" y="160" width="8" height="20" rx="2"/><rect x="92" y="160" width="8" height="20" rx="2"/><rect x="112" y="160" width="8" height="20" rx="2"/><rect x="132" y="160" width="8" height="20" rx="2"/><rect x="20" y="52" width="20" height="8" rx="2"/><rect x="20" y="72" width="20" height="8" rx="2"/><rect x="20" y="92" width="20" height="8" rx="2"/><rect x="20" y="112" width="20" height="8" rx="2"/><rect x="20" y="132" width="20" height="8" rx="2"/><rect x="160" y="52" width="20" height="8" rx="2"/><rect x="160" y="72" width="20" height="8" rx="2"/><rect x="160" y="92" width="20" height="8" rx="2"/><rect x="160" y="112" width="20" height="8" rx="2"/><rect x="160" y="132" width="20" height="8" rx="2"/></g>
+        </svg>
+        <canvas class="streams" aria-hidden="true"></canvas>
+        <h2 id="dl-title" class="dl-word"><span class="dl-melt" aria-hidden="true">download</span><span class="dl-solid">download</span></h2>
+      </div>
+
+      <div class="dl-body">
+        <div class="dl-card">
+          <div class="dl-head">
+            <h3>Get the build</h3>
+            <div class="seg" role="tablist" aria-label="Платформа">
+              <button role="tab" aria-selected="true" data-os="win" type="button">Windows</button>
+              <button role="tab" aria-selected="false" data-os="mac" type="button">macOS</button>
+            </div>
+          </div>
+          <p class="dl-text">Версия 1.0: история с 1971 года, конструктор процессоров и видеочипов, тестовый стенд, устройства, путь вендора видеокарт и обучение прямо в игре. Бесплатно.</p>
+          <div class="file">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="12" width="8" height="6" rx="1" fill="currentColor"/></svg>
+            <div class="file-meta">
+              <span class="file-name">fromsand-windows.zip</span>
+              <span class="file-info">версия 1.0, Windows 10 или 11, 64 бит</span>
+            </div>
+            <a class="pill pill-light dl-btn" href="https://github.com/flywant28-a11y/fromsand/releases/latest/download/fromsand-windows.zip">Download for Windows</a>
+          </div>
+          <p class="dl-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="guide" id="install">
+          <h3>How to install</h3>
+          <ol class="steps" data-os="win">
+            <li><b>Скачай архив</b> кнопкой выше.</li>
+            <li><b>Распакуй</b> в любую папку.</li>
+            <li><b>Запусти fromsand.exe.</b> Если Windows напишет «Система защитила ваш компьютер», нажми «Подробнее», потом «Выполнить в любом случае» — сборка пока без подписи.</li>
+            <li><b>Начни в гараже.</b> Обучение встретит тебя прямо в игре.</li>
+          </ol>
+          <ol class="steps" data-os="mac" hidden>
+            <li><b>Скачай архив</b> fromsand-mac.zip, около 64 МБ, и открой его.</li>
+            <li><b>Перетащи fromsand</b> в папку «Программы».</li>
+            <li><b>Первый запуск:</b> правый клик по иконке, «Открыть», и ещё раз «Открыть» — сборка пока не заверена Apple.</li>
+            <li><b>Готово.</b> Обучение встретит тебя прямо в игре.</li>
+          </ol>
+          <p class="req">Нужно: 4 ГБ памяти, любая видеокарта не старше 2016 года, 1 ГБ на диске.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="brand brand-sm"><svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11" y="11" width="10" height="10" rx="1.5" fill="currentColor"/></svg>fromsand</span>
+    <span>Игра в разработке. Все компании и люди в игре вымышлены.</span>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
